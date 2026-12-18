@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `feaVerification` for HENSTRUCT screening (not certification).
+ * Problem: Demonstrate `solve` for HENSTRUCT screening (not certification).
  * Inputs: SI units unless noted. Set HENSTRUCT_API_KEY in environment.
- * Steps: instantiate Client → call `feaVerification` → write results/../results/fea_verification.json
+ * Steps: instantiate Client → call `solve` → write results/../results/solve.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENSTRUCT_API_KEY || "offline-mo
 async function main() {
   let out;
   try {
-    out = await client.feaVerification();
+    out = await client.solve();
   } catch (e) {
-    out = { mock: true, method: "feaVerification", message: String(e.message || e) };
+    out = { mock: true, method: "solve", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "fea_verification.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "solve.json"), JSON.stringify(out, null, 2));
 }
 
 main();

@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `createProject` for HENSTRUCT screening (not certification).
+ * Problem: Demonstrate `results` for HENSTRUCT screening (not certification).
  * Inputs: SI units unless noted. Set HENSTRUCT_API_KEY in environment.
- * Steps: instantiate Client → call `createProject` → write results/../results/create_project.json
+ * Steps: instantiate Client → call `results` → write results/../results/results.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENSTRUCT_API_KEY || "offline-mo
 async function main() {
   let out;
   try {
-    out = await client.createProject();
+    out = await client.results();
   } catch (e) {
-    out = { mock: true, method: "createProject", message: String(e.message || e) };
+    out = { mock: true, method: "results", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "create_project.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "results.json"), JSON.stringify(out, null, 2));
 }
 
 main();

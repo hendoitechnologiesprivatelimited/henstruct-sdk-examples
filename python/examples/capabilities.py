@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Example: fea_export — HENSTRUCT SDK 0.1.2."""
+"""Example: capabilities — HENSTRUCT SDK 0.2.1."""
 """
 Problem
-    Demonstrate `fea_export` for early screening workflows.
+    Demonstrate `capabilities` for early screening workflows.
 
 Inputs / units
     Geometry and flight parameters use SI unless noted (m, m/s, Pa, kg).
@@ -10,7 +10,7 @@ Inputs / units
 Run steps
     1. Load API key from environment (offline tests mock the HTTP layer).
     2. Build the request body in `main()`.
-    3. Invoke the verified SDK entry point for `fea_export`.
+    3. Invoke the verified SDK entry point for `capabilities`.
     4. Write JSON/CSV under `results/` and inspect Trust / HOLD.
 
 Interpret results
@@ -35,9 +35,8 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 def main() -> dict:
     api_key = os.environ.get("HENSTRUCT_API_KEY", "offline-mock-key")
     client = Client(api_key=api_key)
-    proj = client.create_project({'name': 'fea-screen', 'tags': ['examples']})
-    out = client.fea_export({'projectId': proj.get('id', 'demo'), 'format': 'json'})
-    (RESULTS / "fea_export.json").write_text(json.dumps(out, indent=2, default=str))
+    out = client.capabilities()
+    (RESULTS / "capabilities.json").write_text(json.dumps(out, indent=2, default=str))
     return out
 
 

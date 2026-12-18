@@ -1,5 +1,5 @@
 /**
- * Problem: TypeScript example for `feaLinearStatic` (HENSTRUCT 0.1.8).
+ * Problem: TypeScript example for `setup` (HENSTRUCT 0.2.1).
  * Screening only — not certification CFD/FEA.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -15,12 +15,12 @@ async function main(): Promise<void> {
   const client = new Client({ apiKey: process.env.HENSTRUCT_API_KEY ?? "offline-mock-key" });
   let out: Record<string, unknown>;
   try {
-    out = (await (client as any).feaLinearStatic()) as Record<string, unknown>;
+    out = (await (client as any).setup()) as Record<string, unknown>;
   } catch (e) {
     const err = e as Error;
-    out = { mock: true, method: "feaLinearStatic", message: err.message };
+    out = { mock: true, method: "setup", message: err.message };
   }
-  writeFileSync(join(RESULTS, "fea_linear_static_ts.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "setup_ts.json"), JSON.stringify(out, null, 2));
 }
 
 void main();

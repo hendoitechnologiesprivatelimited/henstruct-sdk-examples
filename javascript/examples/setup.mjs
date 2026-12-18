@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `fea2dPlate` for HENSTRUCT screening (not certification).
+ * Problem: Demonstrate `setup` for HENSTRUCT screening (not certification).
  * Inputs: SI units unless noted. Set HENSTRUCT_API_KEY in environment.
- * Steps: instantiate Client → call `fea2dPlate` → write results/../results/fea_2d_plate.json
+ * Steps: instantiate Client → call `setup` → write results/../results/setup.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENSTRUCT_API_KEY || "offline-mo
 async function main() {
   let out;
   try {
-    out = await client.fea2dPlate();
+    out = await client.setup();
   } catch (e) {
-    out = { mock: true, method: "fea2dPlate", message: String(e.message || e) };
+    out = { mock: true, method: "setup", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "fea_2d_plate.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "setup.json"), JSON.stringify(out, null, 2));
 }
 
 main();

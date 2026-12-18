@@ -1,6 +1,6 @@
 # Authentication
 
-HENSTRUCT uses **API key** authentication only (`hstr_…`).
+HENSTRUCT uses **API key** authentication only (`hstk_…`).
 
 Headers sent by the official SDK:
 

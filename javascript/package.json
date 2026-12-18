@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@hendoi/henstruct": "0.1.8"
+    "@hendoi/henstruct": "0.2.1"
   },
   "scripts": {
     "example:usage": "node examples/usage.mjs"

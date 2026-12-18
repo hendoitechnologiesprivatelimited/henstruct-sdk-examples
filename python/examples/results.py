@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Example: create_project — HENSTRUCT SDK 0.1.2."""
+"""Example: results — HENSTRUCT SDK 0.2.1."""
 """
 Problem
-    Demonstrate `create_project` for early screening workflows.
+    Demonstrate `results` for early screening workflows.
 
 Inputs / units
     Geometry and flight parameters use SI unless noted (m, m/s, Pa, kg).
@@ -10,7 +10,7 @@ Inputs / units
 Run steps
     1. Load API key from environment (offline tests mock the HTTP layer).
     2. Build the request body in `main()`.
-    3. Invoke the verified SDK entry point for `create_project`.
+    3. Invoke the verified SDK entry point for `results`.
     4. Write JSON/CSV under `results/` and inspect Trust / HOLD.
 
 Interpret results
@@ -35,8 +35,10 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 def main() -> dict:
     api_key = os.environ.get("HENSTRUCT_API_KEY", "offline-mock-key")
     client = Client(api_key=api_key)
-    out = client.create_project({'name': 'sdk-example-henstruct', 'tags': ['examples']})
-    (RESULTS / "create_project.json").write_text(json.dumps(out, indent=2, default=str))
+    solved = client.solve({'length': 1.0, 'width': 0.5, 'thickness': 0.002, 'youngsModulus': 70e9, 'poissonsRatio': 0.33, 'pressure': 1000.0, 'cellsX': 20, 'cellsY': 10})
+    aid = solved.get('analysisId') or solved.get('simulationId') or 'fea_demo'
+    out = client.results(aid)
+    (RESULTS / "results.json").write_text(json.dumps(out, indent=2, default=str))
     return out
 
 

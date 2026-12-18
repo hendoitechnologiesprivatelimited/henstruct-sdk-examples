@@ -1,5 +1,5 @@
 /**
- * Problem: TypeScript example for `feaVerification` (HENSTRUCT 0.1.8).
+ * Problem: TypeScript example for `solve` (HENSTRUCT 0.2.1).
  * Screening only — not certification CFD/FEA.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -15,12 +15,12 @@ async function main(): Promise<void> {
   const client = new Client({ apiKey: process.env.HENSTRUCT_API_KEY ?? "offline-mock-key" });
   let out: Record<string, unknown>;
   try {
-    out = (await (client as any).feaVerification()) as Record<string, unknown>;
+    out = (await (client as any).solve()) as Record<string, unknown>;
   } catch (e) {
     const err = e as Error;
-    out = { mock: true, method: "feaVerification", message: err.message };
+    out = { mock: true, method: "solve", message: err.message };
   }
-  writeFileSync(join(RESULTS, "fea_verification_ts.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "solve_ts.json"), JSON.stringify(out, null, 2));
 }
 
 void main();
